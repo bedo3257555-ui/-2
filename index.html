@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابع التغذية والدواء – عبد الرحمن</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<div class="top-bar">
+  <div>
+    <div class="top-name">عبد الرحمن إبراهيم الشرقاوي</div>
+    <div class="top-sub">1,460 سعر حراري · د. أحمد</div>
+  </div>
+  <div class="top-date" id="top-date"></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('food')"><i class="ti ti-salad" style="font-size:13px;vertical-align:-1px"></i> الوجبات</div>
+  <div class="tab" onclick="switchTab('nf')"><i class="ti ti-chart-pie" style="font-size:13px;vertical-align:-1px"></i> التغذية</div>
+  <div class="tab" onclick="switchTab('med')"><i class="ti ti-pill" style="font-size:13px;vertical-align:-1px"></i> الدواء</div>
+  <div class="tab" onclick="switchTab('hist')"><i class="ti ti-calendar-stats" style="font-size:13px;vertical-align:-1px"></i> السجل</div>
+</div>
+
+<!-- ========= FOOD PANEL ========= -->
+<div class="panel active" id="panel-food">
+  <div class="water-row-wrap">
+    <i class="ti ti-droplet" style="font-size:16px;color:var(--green)"></i>
+    <span class="water-lbl">الماء · 2 لتر</span>
+    <div class="water-cups" id="wcups"></div>
+    <span class="water-val" id="wval">0/8</span>
+  </div>
+  <div id="meals-wrap"></div>
+  <div>
+    <div class="sec-lbl">سجل اليوم</div>
+    <div class="log-list" id="log-list"><div class="empty-state"><i class="ti ti-fork-knife" style="font-size:18px;display:block;margin-bottom:5px"></i>لم تختر أي وجبة بعد</div></div>
+  </div>
+  <button class="btn-save-day" onclick="saveDay()">
+    <i class="ti ti-device-floppy" style="font-size:16px"></i> حفظ يوم اليوم في السجل
+  </button>
+</div>
+
+<!-- ========= NUTRITION PANEL ========= -->
+<div class="panel" id="panel-nf">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-flame" style="font-size:15px;color:#D85A30"></i>السعرات الحرارية</div>
+    <div class="nf-main">
+      <div class="nf-big"><div class="nf-big-val" id="nf-consumed">0</div><div class="nf-big-lbl">مستهلك (kcal)</div></div>
+      <div class="nf-big"><div class="nf-big-val" style="color:var(--muted)" id="nf-remaining">1460</div><div class="nf-big-lbl">متبقي (kcal)</div></div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="cal-bar" style="width:0%"></div></div>
+    <div style="font-size:10px;color:var(--muted);text-align:left"><span id="cal-pct">0%</span> من 1,460 kcal</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-dna" style="font-size:15px;color:#185FA5"></i>المغذيات الكبرى</div>
+    <div class="nf-grid">
+      <div class="nf-item"><div class="nf-val" id="nf-prot">0g</div><div class="nf-lbl">بروتين</div></div>
+      <div class="nf-item"><div class="nf-val" id="nf-carb">0g</div><div class="nf-lbl">كربوهيدرات</div></div>
+      <div class="nf-item"><div class="nf-val" id="nf-fat">0g</div><div class="nf-lbl">دهون</div></div>
+      <div class="nf-item"><div class="nf-val" id="nf-fiber">0g</div><div class="nf-lbl">ألياف</div></div>
+      <div class="nf-item"><div class="nf-val" id="nf-sugar">0g</div><div class="nf-lbl">سكر</div></div>
+      <div class="nf-item"><div class="nf-val" id="nf-sodium">0mg</div><div class="nf-lbl">صوديوم</div></div>
+    </div>
+    <div class="nf-bar-wrap">
+      <div class="nf-bar-row"><span class="nf-bar-lbl">بروتين</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-prot" style="background:var(--green);width:0%"></div></div><span class="nf-bar-pct" id="bpct-prot">0%</span></div>
+      <div class="nf-bar-row"><span class="nf-bar-lbl">كربوهيدرات</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-carb" style="background:#185FA5;width:0%"></div></div><span class="nf-bar-pct" id="bpct-carb">0%</span></div>
+      <div class="nf-bar-row"><span class="nf-bar-lbl">دهون</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-fat" style="background:var(--amber);width:0%"></div></div><span class="nf-bar-pct" id="bpct-fat">0%</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-details" style="font-size:15px;color:#993C1D"></i>تفصيل الوجبات المختارة</div>
+    <div id="nf-meal-breakdown"><div style="font-size:12px;color:var(--muted);text-align:center;padding:10px">لم تختر وجبات بعد</div></div>
+  </div>
+</div>
+
+<!-- ========= MED PANEL ========= -->
+<div class="panel" id="panel-med">
+  <div id="med-grid"></div>
+</div>
+
+<!-- ========= HISTORY PANEL ========= -->
+<div class="panel" id="panel-hist">
+  <div id="hist-list"></div>
+  <button class="btn-export" onclick="exportExcel()">
+    <i class="ti ti-file-spreadsheet" style="font-size:16px"></i> تصدير تقرير Excel للطبيب
+  </button>
+  <button class="btn-clear-hist" onclick="clearHistory()">
+    <i class="ti ti-trash" style="font-size:13px;vertical-align:-1px"></i> مسح كامل السجل
+  </button>
+</div>
+
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

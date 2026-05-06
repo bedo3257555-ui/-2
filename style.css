@@ -1,0 +1,140 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F7FA;--card:#fff;--border:#E3E8EF;--border2:#EDF1F7;
+  --text:#1A2333;--muted:#6B7A99;--green:#1D9E75;--green-light:#E1F5EE;
+  --blue:#185FA5;--amber:#BA7517;--red:#D84040;
+  --radius:14px;--radius-sm:9px;
+}
+body{background:var(--bg);font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:var(--text)}
+.app{max-width:480px;margin:0 auto;padding:1rem .9rem 5rem}
+
+/* top bar */
+.top-bar{background:#085041;border-radius:16px;padding:1.1rem 1.4rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.top-name{font-size:15px;font-weight:600;color:#fff}
+.top-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+.top-date{font-size:12px;color:rgba(255,255,255,.85);text-align:left;line-height:1.5}
+
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:1rem}
+.tab{flex:1;padding:8px 4px;border:.5px solid var(--border);border-radius:var(--radius-sm);background:var(--card);font-size:12px;font-weight:500;cursor:pointer;text-align:center;color:var(--muted);transition:all .15s}
+.tab.active{background:#085041;color:#fff;border-color:#085041}
+
+/* panels */
+.panel{display:none}.panel.active{display:block}
+
+/* cards */
+.card{background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:.9rem}
+.card-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+
+/* nutrition facts */
+.nf-main{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.nf-big{background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;text-align:center}
+.nf-big-val{font-size:24px;font-weight:600;color:var(--green)}
+.nf-big-lbl{font-size:10px;color:var(--muted);margin-top:2px}
+.nf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.nf-item{background:var(--bg);border-radius:var(--radius-sm);padding:8px 10px;text-align:center}
+.nf-val{font-size:15px;font-weight:600;color:var(--text)}
+.nf-lbl{font-size:10px;color:var(--muted);margin-top:1px}
+.nf-bar-wrap{margin-top:8px}
+.nf-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.nf-bar-lbl{font-size:11px;color:var(--muted);width:60px;text-align:right;flex-shrink:0}
+.nf-bar-bg{flex:1;height:6px;background:var(--border2);border-radius:99px;overflow:hidden}
+.nf-bar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+.nf-bar-pct{font-size:10px;color:var(--muted);width:32px;text-align:left;flex-shrink:0}
+
+/* meal groups */
+.meal-group{margin-bottom:.7rem}
+.meal-hdr{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;transition:background .15s}
+.meal-hdr:hover{background:var(--bg)}
+.m-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.m-name{font-size:13px;font-weight:600;flex:1}
+.m-cal{font-size:11px;color:var(--green);font-weight:600}
+.meal-items{display:none;border:.5px solid var(--border2);border-top:none;border-radius:0 0 var(--radius-sm) var(--radius-sm);overflow:hidden}
+.food-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:.5px solid var(--border2);cursor:pointer;transition:background .15s}
+.food-row:last-child{border-bottom:none}
+.food-row:hover{background:var(--bg)}
+.f-chk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.f-chk.on{background:var(--green);border-color:var(--green)}
+.f-txt{flex:1;font-size:12px;line-height:1.4}
+.f-kcal{font-size:11px;color:var(--muted)}
+.f-time{font-size:10px;color:var(--green);white-space:nowrap;margin-right:4px}
+
+/* log */
+.log-list{background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
+.log-row{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-bottom:.5px solid var(--border2)}
+.log-row:last-child{border-bottom:none}
+.log-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.log-info{flex:1}
+.log-food{font-size:12px;line-height:1.4}
+.log-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.log-kcal{font-size:11px;color:var(--green);font-weight:600;white-space:nowrap}
+.log-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:13px;padding:2px}
+.log-del:hover{color:var(--red)}
+.empty-state{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+
+/* water */
+.water-row-wrap{background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius);padding:10px 12px;margin-bottom:.9rem;display:flex;align-items:center;gap:10px}
+.water-cups{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.wcup{width:24px;height:24px;border-radius:5px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--muted);transition:all .15s}
+.wcup.on{background:var(--green);border-color:var(--green);color:#fff}
+.water-lbl{font-size:12px;color:var(--muted)}
+.water-val{font-size:12px;color:var(--green);font-weight:600;white-space:nowrap}
+
+/* meds */
+.med-card{background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius);padding:12px 14px;margin-bottom:.75rem}
+.med-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.med-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.med-info{flex:1}
+.med-name{font-size:14px;font-weight:600}
+.med-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.med-doses{display:flex;gap:6px;flex-wrap:wrap}
+.dose-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;border:.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:11px;color:var(--muted);background:var(--bg);transition:all .15s}
+.dose-btn.taken{background:var(--green-light);border-color:#5DCAA5;color:#085041}
+.d-chk{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;transition:all .2s}
+.dose-btn.taken .d-chk{background:var(--green);border-color:var(--green);color:#fff}
+.dose-time-tag{font-size:10px;color:#085041;font-weight:600}
+.med-warn{display:flex;align-items:center;gap:5px;font-size:11px;color:#854F0B;background:#FAEEDA;border-radius:var(--radius-sm);padding:5px 8px;margin-top:8px}
+
+/* ===== HISTORY TAB ===== */
+.hist-day{background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden}
+.hist-day-hdr{display:flex;align-items:center;gap:8px;padding:11px 14px;cursor:pointer;background:var(--card);transition:background .15s}
+.hist-day-hdr:hover{background:var(--bg)}
+.hist-date-badge{background:#085041;color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.hist-cal-badge{font-size:12px;color:var(--green);font-weight:600;margin-right:auto}
+.hist-arr{font-size:14px;color:var(--muted);transition:transform .2s}
+.hist-body{display:none;border-top:.5px solid var(--border2)}
+.hist-section{padding:10px 14px;border-bottom:.5px solid var(--border2)}
+.hist-section:last-child{border-bottom:none}
+.hist-section-title{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.05em}
+.hist-food-item{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:12px}
+.hist-food-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hist-food-name{flex:1}
+.hist-food-kcal{font-size:11px;color:var(--muted)}
+.hist-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px}
+.hist-sum-item{text-align:center;background:var(--bg);border-radius:var(--radius-sm);padding:8px 4px}
+.hist-sum-val{font-size:14px;font-weight:600;color:var(--text)}
+.hist-sum-lbl{font-size:9px;color:var(--muted);margin-top:1px}
+.hist-med-row{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 0}
+.hist-med-check{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0}
+.hist-med-check.ok{background:var(--green);color:#fff}
+.hist-med-check.no{background:var(--border);color:var(--muted)}
+
+/* save day btn */
+.btn-save-day{width:100%;padding:12px;background:#085041;color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:.9rem;transition:opacity .15s}
+.btn-save-day:hover{opacity:.88}
+.btn-export{width:100%;padding:11px;background:var(--card);color:#085041;border:1.5px solid #085041;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:.6rem;transition:all .15s}
+.btn-export:hover{background:var(--green-light)}
+.btn-clear-hist{width:100%;padding:10px;background:var(--card);color:var(--red);border:1px solid #f0cece;border-radius:var(--radius);font-size:12px;font-weight:500;cursor:pointer;margin-bottom:.5rem;transition:all .15s}
+.btn-clear-hist:hover{background:#FEF0F0}
+.empty-hist{text-align:center;padding:30px 20px;color:var(--muted);font-size:13px}
+
+/* toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#085041;color:#fff;padding:10px 22px;border-radius:30px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* section label */
+.sec-lbl{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:.4rem;letter-spacing:.05em}
+
+/* progress bar full */
+.prog-wrap{height:8px;background:var(--border2);border-radius:99px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;background:var(--green);border-radius:99px;transition:width .5s ease}
